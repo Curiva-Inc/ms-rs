@@ -1,0 +1,16 @@
+# build
+dist/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log
+
+# test
+coverage/
+
+# rust-anything / cargo build output
+target/
+*.node
+.rust-anything/
