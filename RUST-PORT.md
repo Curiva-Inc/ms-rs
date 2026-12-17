@@ -10,6 +10,7 @@ The port is `rust/index-rs/src/port.rs`. Everything else under `rust/index-rs/` 
 - `rust-anything gate`: passed (build, tests, clippy, fmt, held-out inputs, no unexplained loosenings). One `// INFALLIBLE:` marker, on the constant regex.
 - Not done: no independent critic review (five were started and stopped before any verdict), `cargo deny` and `cargo audit` were not confirmed, and the wasm bridge was not built.
 - Tests in the crate: `cargo test` in `rust/index-rs` replays the 853 recorded cases against `port.rs` directly, without Node or the napi bridge, plus four hand-written checks (`tests/recorded_cases.rs`, added 17 Dec 2026).
+- Example: `cargo run --release --example basic` in `rust/index-rs` calls `parse`, `ms` and `format` from Rust and checks the results.
 - Speed: called from Node, the port is about 4.3x slower overall than the original (geometric mean). The napi crossing dominates for these tiny string functions, and `parse` and `parseStrict` are also slower in the port itself. Do not use this port for speed. It is an exercise of the process, not a replacement for `ms`.
 
 ## Reproduce
