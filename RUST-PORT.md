@@ -8,7 +8,8 @@ The port is `rust/index-rs/src/port.rs`. Everything else under `rust/index-rs/` 
 
 - Behaviour: 853 of 853 recorded cases match, including the exact text of the 66 thrown errors. 9,774 fresh fuzz cases (seed 7) match. The recording was made inside rust-anything's Linux `--sandbox`.
 - `rust-anything gate`: passed (build, tests, clippy, fmt, held-out inputs, no unexplained loosenings). One `// INFALLIBLE:` marker, on the constant regex.
-- Not done: no independent critic review (five were started and stopped before any verdict), `cargo deny` and `cargo audit` were not confirmed, the crate has no tests of its own, and the wasm bridge was not built.
+- Not done: no independent critic review (five were started and stopped before any verdict), `cargo deny` and `cargo audit` were not confirmed, and the wasm bridge was not built.
+- Tests in the crate: `cargo test` in `rust/index-rs` replays the 853 recorded cases against `port.rs` directly, without Node or the napi bridge, plus four hand-written checks (`tests/recorded_cases.rs`, added 17 Dec 2026).
 - Speed: called from Node, the port is about 4.3x slower overall than the original (geometric mean). The napi crossing dominates for these tiny string functions, and `parse` and `parseStrict` are also slower in the port itself. Do not use this port for speed. It is an exercise of the process, not a replacement for `ms`.
 
 ## Reproduce
